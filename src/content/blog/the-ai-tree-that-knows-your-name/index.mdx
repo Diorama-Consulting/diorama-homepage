@@ -80,7 +80,7 @@ Better prompting fixed the shape, so that there was at least a question followed
 
 ### Giving it eyes
 
-The next idea was to give the tree a camera so that it could switch to disco mode when someone walked in. The obvious plan was to run the person detection on the Hailo alongside the LLM. It was quick too, at 26 milliseconds a frame. Unfortunately the Hailo-10H will only serve one program at a time. The camera and the LLM had to take turns, which meant reloading the LLM for every joke. That took between 11 and 14 seconds.
+The next idea was to give the tree a camera so that it could switch to disco mode when someone walked in. The obvious plan was to run the person detection on the Hailo alongside the LLM. It was quick too, at 26 milliseconds a frame but the Hailo-10H will only serve one master at a time. The camera and the LLM had to take turns, which meant reloading the LLM for every joke. That took between 11 and 14 seconds.
 
 So the vision work moved to the CPU using a small model called [NanoDet-Plus](https://github.com/RangiLyu/nanodet). Face recognition came next. When the tree sees someone new it says hello and asks their name. When it sees them again it greets them by it. The matching took some tuning. Too loose and it mixes people up, too strict and it stops recognising people it knows. The current version sits somewhere in between and keeps learning as the light changes. Names remain the weak spot because they are the hardest words for speech recognition to get right.
 
